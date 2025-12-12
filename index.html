@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Restaurant & Hôtel Roma - Libreville</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Style complet pour toutes les sections -->
+    <style>
+        /* ========== RESET & VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #D4AF37;
+            --dark-color: #1A1A1A;
+            --light-color: #F8F5F0;
+            --text-color: #333;
+            --gray-color: #666;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .animsition {
+            opacity: 1;
+        }
+
+        /* ========== RÉSEAUX SOCIAUX FIXES ========== */
+        .social-sidebar {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .social-icon:hover {
+            transform: translateX(5px) scale(1.1);
+        }
+
+        .social-icon.facebook {
+            background: #3b5998;
+        }
+
+        .social-icon.whatsapp {
+            background: #25D366;
+        }
+
+        .social-icon.instagram {
+            background: #E1306C;
+        }
+
+        /* ========== HEADER COMPLET ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .wrap-menu-header {
+            padding: 15px 0;
+        }
+
+        .wrap_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo img {
+            height: 60px;
+            transition: var(--transition);
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation principale */
+        .wrap_menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .main_menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main_menu li {
+            position: relative;
+        }
+
+        .main_menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .main_menu a:hover {
+            color: var(--secondary-color);
+        }
+
+        .main_menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .main_menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Social icons dans le header */
+        .social {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .social a {
+            color: white;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .social a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .btn-show-sidebar {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* ========== SIDEBAR MOBILE ========== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: var(--dark-color);
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 40px 30px;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .btn-hide-sidebar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .menu-sidebar {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .menu-sidebar li {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .menu-sidebar a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .menu-sidebar a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ========== SLIDER SECTION ========== */
+        .section-slide {
+            margin-top: 90px;
+            position: relative;
+        }
+
+        .item-slick1 {
+            height: 80vh;
+            min-height: 600px;
+            background-size: cover !important;
+            background-position: center !important;
+            position: relative;
+        }
+
+        .wrap-content-slide1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .caption1-slide1 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .caption2-slide1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .btn1 {
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: inline-block;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn1:hover {
+            background: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ========== WELCOME SECTION ========== */
+        .section-welcome {
+            padding: 100px 0;
+            background: #f9f9f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .col-md-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+
+        .wrap-text-welcome {
+            padding: 40px 0;
+        }
+
+        .tit2 {
+            font-size: 18px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .tit3 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+        }
+
+        .size3 {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--gray-color);
+        }
+
+        .txt4 {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .txt4:hover {
+            color: var(--secondary-color);
+        }
+
+        .wrap-pic-welcome {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .wrap-pic-welcome img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .wrap-pic-welcome:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ========== INTRO SECTION ========== */
+        .section-intro {
+            margin: 80px 0;
+        }
+
+        .header-intro {
+            background-size: cover !important;
+            background-position: center !important;
+            padding: 150px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header-intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .tit4 {
+            font-size: 36px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-intro {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .col-md-4 {
+            flex: 0 0 33.333%;
+            max-width: 33.333%;
+            padding: 0 15px;
+        }
+
+        .blo1 {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .blo1:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .wrap-pic-blo1 {
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .wrap-pic-blo1 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .wrap-pic-blo1:hover img {
+            transform: scale(1.1);
+        }
+
+        .wrap-text-blo1 {
+            padding: 25px;
+        }
+
+        .txt5 {
+            font-size: 20px;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .txt5:hover {
+            color: var(--primary-color);
+        }
+
+        /* ========== MENU SECTION ========== */
+        .section-ourmenu {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .title-section-ourmenu {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .tit5 {
+            font-size: 36px;
+            margin-top: 10px;
+        }
+
+        .col-md-8 {
+            flex: 0 0 66.666%;
+            max-width: 66.666%;
+            padding: 0 15px;
+        }
+
+        .col-md-4 {
+            flex: 0 0 33.333%;
+            max-width: 33.333%;
+            padding: 0 15px;
+        }
+
+        .col-sm-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+
+        .col-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 15px;
+        }
+
+        .item-ourmenu {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            height: 300px;
+        }
+
+        .item-ourmenu img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .item-ourmenu:hover img {
+            transform: scale(1.1);
+        }
+
+        .btn2 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(139, 0, 0, 0.9);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        /* ========== EVENT SECTION ========== */
+        .section-event {
+            padding: 100px 0;
+            background: #f9f9f9;
+        }
+
+        .item-slick2 {
+            height: 600px;
+            background-size: cover !important;
+            background-position: center !important;
+            position: relative;
+        }
+
+        .wrap-content-slide2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .title-event {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .tit6 {
+            font-size: 36px;
+        }
+
+        .blo2 {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .wrap-pic-blo2 {
+            height: 300px;
+            background-size: cover !important;
+            background-position: center !important;
+        }
+
+        .wrap-text-blo2 {
+            padding: 40px;
+            color: var(--dark-color);
+        }
+
+        .tit7 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* ========== BOOKING SECTION ========== */
+        .section-booking {
+            padding: 100px 0;
+            background: #f9f9f9;
+        }
+
+        .t-center {
+            text-align: center;
+        }
+
+        .tit3 {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .col-lg-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+
+        .col-md-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 15px;
+        }
+
+        .reservation-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .wrap-form-booking {
+            margin-top: 30px;
+        }
+
+        .txt9 {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        select.form-control {
+            height: 46px;
+        }
+
+        .wrap-btn-booking {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn3 {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn3:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .wrap-pic-booking {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .wrap-pic-booking img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .wrap-pic-booking:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ========== REVIEW SECTION ========== */
+        .section-review {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .title-review {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .tit8 {
+            font-size: 36px;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .pic-review {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 30px;
+        }
+
+        .pic-review img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content-review p {
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .star-review {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .more-review {
+            font-weight: 500;
+            color: var(--gray-color);
+        }
+
+        /* ========== VIDEO SECTION ========== */
+        .section-video {
+            padding: 150px 0;
+            background-size: cover !important;
+            background-position: center !important;
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+
+        .section-video::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .content-video {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-play {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-play:hover {
+            transform: scale(1.1);
+            background: var(--primary-color);
+        }
+
+        .btn-play i {
+            font-size: 30px;
+            color: white;
+        }
+
+        /* ========== BLOG SECTION ========== */
+        .section-blog {
+            padding: 100px 0;
+            background: #f9f9f9;
+        }
+
+        .blog-post {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .blog-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-post:hover .blog-image img {
+            transform: scale(1.1);
+        }
+
+        .time-blog {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-content h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .blog-content p {
+            margin-bottom: 20px;
+            color: var(--gray-color);
+        }
+
+        /* ========== SIGNUP SECTION ========== */
+        .section-signup {
+            padding: 80px 0;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .txt5 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .newsletter-input {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-input input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+
+        .newsletter-input i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+
+        /* ========== FOOTER COMPLET ========== */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .gallery-footer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-footer a {
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .gallery-footer img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-footer a:hover img {
+            transform: scale(1.1);
+        }
+
+        .end-footer {
+            background: #111;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        .copyright {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .copyright-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .copyright-links a {
+            color: white;
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .copyright-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright-text {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* ========== MODAL VIDEO ========== */
+        .modal-video {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-video.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ========== BACK TO TOP ========== */
+        .btn-back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+        }
+
+        .btn-back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .btn-back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 1200px) {
+            .container, .footer-container, .copyright {
+                max-width: 960px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container, .footer-container, .copyright {
+                max-width: 720px;
+            }
+
+            .col-md-6, .col-md-4, .col-lg-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+                margin-bottom: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .wrap_menu {
+                display: none;
+            }
+
+            .btn-show-sidebar {
+                display: block;
+            }
+
+            /* Cacher les réseaux sociaux sur mobile */
+            .social-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container, .footer-container, .copyright {
+                max-width: 540px;
+                padding: 0 15px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .copyright {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .caption2-slide1 {
+                font-size: 32px;
+            }
+
+            .item-slick1 {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .section-welcome, .section-ourmenu, .section-event, .section-booking, .section-review, .section-blog {
+                padding: 60px 0;
+            }
+
+            .reservation-form {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .caption2-slide1 {
+                font-size: 24px;
+            }
+
+            .caption1-slide1 {
+                font-size: 18px;
+            }
+
+            .tit3, .tit4, .tit5, .tit6, .tit8 {
+                font-size: 28px;
+            }
+
+            .btn1, .btn3 {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .gallery-footer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="animsition">
+    <!-- RÉSEAUX SOCIAUX FIXES SUR LE CÔTÉ -->
+    <div class="social-sidebar">
+        <a href="https://facebook.com/romalibreville?locale=fr_FR" target="_blank" class="social-icon facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://wa.me/24174449864
+" target="_blank" class="social-icon whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.instagram.com/romalibreville/?fbclid=IwY2xjawOn3k1leHRuA2FlbQIxMABicmlkETFZUE40a0daYVczZlRFRk80c3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHgMv8h55Dou7VqpVKRQfssjrAsuefEjJa_6QnJ6aQcLUc6OI5Hp99WQaGg-k_aem_mrW7K4IRKZTachEEa_eIlA&brid=__FNj53en-QK8Q53VpD5mA#" target="_blank" class="social-icon instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="wrap-menu-header gradient1 trans-0-4">
+            <div class="container h-full">
+                <div class="wrap_header trans-0-3">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <a href="#">
+                            <img src="r.jpg" alt="Logo Restaurant & Hôtel Roma">
+                        </a>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="wrap_menu p-l-45 p-l-0-xl">
+                        <nav class="menu">
+                            <ul class="main_menu">
+                                <li><a href="index.html">Accueil</a></li>
+                                <li><a href="#">Menu</a></li>
+                                <li><a href="reservation.html">Réservation</a></li>
+                                <li><a href="gallery.html">Galerie</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="social flex-w flex-l-m p-r-20">
+                        <a href="#"><i class="fa fa-tripadvisor" aria-hidden="true"></i></a>
+                        <a href="#"><i class="fab fa-facebook m-l-21" aria-hidden="true"></i></a>
+                        <a href="#"><i class="fab fa-twitter m-l-21" aria-hidden="true"></i></a>
+                        <button class="btn-show-sidebar m-l-33 trans-0-4">☰</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIDEBAR MOBILE -->
+    <aside class="sidebar trans-0-4">
+        <button class="btn-hide-sidebar ti-close color0-hov trans-0-4">×</button>
+        <ul class="menu-sidebar p-t-95 p-b-70">
+            <li><a href="index.html" class="txt19">Accueil</a></li>
+            <li><a href="#" class="txt19">Menu</a></li>
+            <li><a href="gallery.html" class="txt19">Galerie</a></li>
+            <li><a href="about.html" class="txt19">À propos</a></li>
+            <li><a href="contact.html" class="txt19">Contact</a></li>
+            <li><a href="reservation.html" class="btn3 flex-c-m size13 txt11 trans-0-4 m-l-r-auto">Réserver</a></li>
+        </ul>
+        <div class="gallery-sidebar t-center p-l-60 p-r-60 p-b-40">
+            <h4 class="txt20 m-b-33">Galerie</h4>
+            <div class="wrap-gallery-sidebar flex-w">
+                <a class="item-gallery-sidebar wrap-pic-w" href="photo-gallery-01.jpg">
+                    <img src="photo-gallery-thumb-01.jpg" alt="Galerie">
+                </a>
+                <a class="item-gallery-sidebar wrap-pic-w" href="photo-gallery-02.jpg">
+                    <img src="photo-gallery-thumb-02.jpg" alt="Galerie">
+                </a>
+                <a class="item-gallery-sidebar wrap-pic-w" href="photo-gallery-03.jpg">
+                    <img src="photo-gallery-thumb-03.jpg" alt="Galerie">
+                </a>
+                <a class="item-gallery-sidebar wrap-pic-w" href="photo-gallery-05.jpg">
+                    <img src="photo-gallery-thumb-05.jpg" alt="Galerie">
+                </a>
+                <a class="item-gallery-sidebar wrap-pic-w" href="photo-gallery-06.jpg">
+                    <img src="photo-gallery-thumb-06.jpg" alt="Galerie">
+                </a>
+                <a class="item-gallery-sidebar wrap-pic-w" href="photo-gallery-07.jpg">
+                    <img src="photo-gallery-thumb-07.jpg" alt="Galerie">
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SLIDER SECTION -->
+    <section class="section-slide">
+        <div class="wrap-slick1">
+            <div class="slick1">
+                <div class="item-slick1 item1-slick1" style="background-image: url(b.jpg);">
+                    <div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+                        <span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="fadeInDown">
+                            Bienvenue à
+                        </span>
+                        <h3 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="fadeInUp">
+                            Restaurant & Hôtel Roma - Libreville, Gabon
+                        </h3>
+                        <div class="wrap-btn-slide1 animated visible-false" data-appear="zoomIn">
+                            <a href="#" class="btn1 flex-c-m size1 txt3 trans-0-4">
+                                Voir le Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="item-slick1 item2-slick1" style="background-image: url(c.jpg);">
+                    <div class="wrap-content-slide1 sizefull flex-col-c-m p-l-15 p-r-15 p-t-150 p-b-170">
+                        <span class="caption1-slide1 txt1 t-center animated visible-false m-b-15" data-appear="rollIn">
+                            Découvrez
+                        </span>
+                        <h3 class="caption2-slide1 tit1 t-center animated visible-false m-b-37" data-appear="lightSpeedIn">
+                            L'excellence culinaire italienne
+                        </h3>
+                        <div class="wrap-btn-slide1 animated visible-false" data-appear="slideInUp">
+                            <a href="{{ route('menu') }}" class="btn1 flex-c-m size1 txt3 trans-0-4">
+                                Voir le Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrap-slick1-dots"></div>
+        </div>
+    </section>
+
+    <!-- WELCOME SECTION -->
+    <section class="section-welcome bg1-pattern p-t-120 p-b-105">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 p-t-45 p-b-30">
+                    <div class="wrap-text-welcome t-center">
+                        <span class="tit2 t-center">Restaurant Italien</span>
+                        <h3 class="tit3 t-center m-b-35 m-t-5">Bienvenue</h3>
+                        <p class="t-center m-b-22 size3 m-l-r-auto">
+                            Depuis 2010, le Restaurant Roma vous accueille dans une ambiance chaleureuse pour vous faire découvrir les saveurs authentiques de l'Italie. Notre passion pour la cuisine italienne traditionnelle se reflète dans chaque plat préparé avec des ingrédients frais et de qualité.
+                        </p>
+                        <a href="about.html" class="txt4">
+                            Notre Histoire
+                            <i class="fa fa-long-arrow-right m-l-10" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 p-b-30">
+                    <div class="wrap-pic-welcome size2 bo-rad-10 hov-img-zoom m-l-r-auto">
+                        <img src="bb.jpg" alt="Notre Restaurant">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO SECTION -->
+    <section class="section-intro">
+        <div class="header-intro parallax100 t-center p-t-135 p-b-158" style="background-image: url(bg-intro-01.jpg);">
+            <span class="tit2 p-l-15 p-r-15">Découvrez</span>
+            <h3 class="tit4 t-center p-l-15 p-r-15 p-t-3">Restaurant Roma</h3>
+        </div>
+        <div class="content-intro bg-white p-t-77 p-b-133">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 p-t-30">
+                        <div class="blo1">
+                            <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+                                <a href="#"><img src="s.jpg" alt="Restaurant Romantique"></a>
+                            </div>
+                            <div class="wrap-text-blo1 p-t-35">
+                                <a href="#"><h4 class="txt5 color0-hov trans-0-4 m-b-13">Ambiance Romantique</h4></a>
+                                <p class="m-b-20">Parfait pour les dîners en amoureux, notre restaurant offre une atmosphère intime et chaleureuse.</p>
+                                <a href="#" class="txt4">En savoir plus <i class="fa fa-long-arrow-right m-l-10" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 p-t-30">
+                        <div class="blo1">
+                            <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+                                <a href="#"><img src="dinner-04.jpg" alt="Cuisine Délicieuse"></a>
+                            </div>
+                            <div class="wrap-text-blo1 p-t-35">
+                                <a href="#"><h4 class="txt5 color0-hov trans-0-4 m-b-13">Cuisine Délicieuse</h4></a>
+                                <p class="m-b-20">Nos chefs italiens préparent des plats authentiques avec des ingrédients frais importés d'Italie.</p>
+                                <a href="#" class="txt4">En savoir plus <i class="fa fa-long-arrow-right m-l-10" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 p-t-30">
+                        <div class="blo1">
+                            <div class="wrap-pic-blo1 bo-rad-10 hov-img-zoom">
+                                <a href="#"><img src="v.jpg" alt="Vins Rouges"></a>
+                            </div>
+                            <div class="wrap-text-blo1 p-t-35">
+                                <a href="#"><h4 class="txt5 color0-hov trans-0-4 m-b-13">Cave à Vins Exquise</h4></a>
+                                <p class="m-b-20">Découvrez notre sélection de vins italiens soigneusement choisis pour accompagner vos repas.</p>
+                                <a href="#" class="txt4">En savoir plus <i class="fa fa-long-arrow-right m-l-10" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="section-ourmenu bg2-pattern p-t-115 p-b-120">
+        <div class="container">
+            <div class="title-section-ourmenu t-center m-b-22">
+                <span class="tit2 t-center">Découvrir</span>
+                <h3 class="tit5 t-center m-t-2">Notre Menu</h3>
+            </div>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                                <img src="our-menu-01.jpg" alt="Menu Déjeuner">
+                                <a href="#" class="btn2 flex-c-m txt5 ab-c-m size4">Déjeuner</a>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                                <img src="our-menu-05.jpg" alt="Menu Dîner">
+                                <a href="#" class="btn2 flex-c-m txt5 ab-c-m size5">Dîner</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="item-ourmenu bo-rad-10 hov-img-zoom pos-relative m-t-30">
+                                <img src="our-menu-08.jpg" alt="Boissons">
+                                <a href="#" class="btn2 flex-c-m txt5 ab-c-m size7">Boissons</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- BOOKING SECTION -->
+    <section class="section-booking bg1-pattern p-t-100 p-b-110">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 p-b-30">
+                    <div class="t-center">
+                        <span class="tit2 t-center">Réservation</span>
+                        <h3 class="tit3 t-center m-b-35 m-t-2">Réserver une table</h3>
+                    </div>
+                    <form class="wrap-form-booking">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <span class="txt9">Date</span>
+                                <div class="form-group">
+                                    <input type="date" class="form-control" name="date">
+                                </div>
+                                <span class="txt9">Heure</span>
+                                <div class="form-group">
+                                    <select class="form-control" name="time">
+                                        <option>18:00</option><option>18:30</option><option>19:00</option>
+                                        <option>19:30</option><option>20:00</option><option>20:30</option>
+                                        <option>21:00</option><option>21:30</option><option>22:00</option>
+                                    </select>
+                                </div>
+                                <span class="txt9">Personnes</span>
+                                <div class="form-group">
+                                    <select class="form-control" name="people">
+                                        <option>1 personne</option><option>2 personnes</option><option>3 personnes</option>
+                                        <option>4 personnes</option><option>5 personnes</option><option>6 personnes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <span class="txt9">Nom</span>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Votre nom" name="name">
+                                </div>
+                                <span class="txt9">Téléphone</span>
+                                <div class="form-group">
+                                    <input type="tel" class="form-control" placeholder="Votre téléphone" name="phone">
+                                </div>
+                                <span class="txt9">Email</span>
+                                <div class="form-group">
+                                    <input type="email" class="form-control" placeholder="Votre email" name="email">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wrap-btn-booking flex-c-m m-t-6">
+                            <button type="submit" class="btn3 flex-c-m size13 txt11 trans-0-4">Réserver</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-lg-6 p-b-30 p-t-18">
+                    <div class="wrap-pic-booking size2 bo-rad-10 hov-img-zoom m-l-r-auto">
+                        <img src="booking-01.jpg" alt="Image Réservation">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEW SECTION -->
+    <section class="section-review p-t-115">
+        <div class="title-review t-center m-b-2">
+            <span class="tit2 p-l-15 p-r-15">Témoignages</span>
+            <h3 class="tit8 t-center p-l-20 p-r-15 p-t-3">Avis Clients</h3>
+        </div>
+        <div class="wrap-slick3">
+            <div class="slick3">
+                <div class="item-slick3 item1-slick3">
+                    <div class="wrap-content-slide3 p-b-50 p-t-50">
+                        <div class="container">
+                            <div class="pic-review size14 bo4 wrap-cir-pic m-l-r-auto">
+                                <img src="avatar-01.jpg" alt="Avis Client">
+                            </div>
+                            <div class="content-review m-t-33">
+                                <p class="t-center txt12 size15 m-l-r-auto">
+                                    "Une expérience gastronomique exceptionnelle ! Les pâtes sont faites maison et les saveurs sont authentiques. Le service est impeccable et l'ambiance très agréable."
+                                </p>
+                                <div class="star-review fs-18 color0 flex-c-m m-t-12">
+                                    <i class="fa fa-star"></i><i class="fa fa-star p-l-1"></i><i class="fa fa-star p-l-1"></i>
+                                    <i class="fa fa-star p-l-1"></i><i class="fa fa-star p-l-1"></i>
+                                </div>
+                                <div class="more-review txt4 t-center m-t-32">Marie Dupont - Libreville</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrap-slick3-dots m-t-30"></div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="section-video parallax100" style="background-image: url(bg-cover-video-02.jpg);">
+        <div class="content-video t-center p-t-225 p-b-250">
+            <span class="tit2 p-l-15 p-r-15">Découvrez</span>
+            <h3 class="tit4 t-center p-l-15 p-r-15 p-t-3">Notre Établissement</h3>
+
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg1">
+        <div class="container p-t-40 p-b-70">
+            <div class="row">
+                <div class="col-sm-6 col-md-4 p-t-50">
+                    <h4 class="txt13 m-b-33">Nous Contacter</h4>
+                    <ul class="m-b-70">
+                        <li class="txt14 m-b-14">
+                            <i class="fa fa-map-marker fs-16 dis-inline-block size19" aria-hidden="true"></i>
+                            Libreville, Gabon
+                        </li>
+                        <li class="txt14 m-b-14">
+                            <i class="fa fa-phone fs-16 dis-inline-block size19" aria-hidden="true"></i>
+                            (+241) XX XX XX XX
+                        </li>
+                        <li class="txt14 m-b-14">
+                            <i class="fa fa-envelope fs-13 dis-inline-block size19" aria-hidden="true"></i>
+                            contact@romarestaurant.ga
+                        </li>
+                    </ul>
+                    <h4 class="txt13 m-b-32">Horaires d'Ouverture</h4>
+                    <ul>
+                        <li class="txt14">Lundi à Dimanche</li>
+                        <li class="txt14">11h30 - 23h00</li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4 p-t-50">
+                    <h4 class="txt13 m-b-33">Dernières Nouvelles</h4>
+                    <div class="m-b-25">
+                        <p class="txt14 m-b-18">
+                            Découvrez notre nouveau menu de cuisine italienne avec des ingrédients frais importés directement d'Italie.
+                        </p>
+                        <span class="txt16">21 Déc 2024</span>
+                    </div>
+                    <div>
+                        <p class="txt14 m-b-18">
+                            Rejoignez-nous pour notre soirée dégustation de vins tous les vendredis soirs.
+                        </p>
+                        <span class="txt16">15 Déc 2024</span>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-4 p-t-50">
+                    <h4 class="txt13 m-b-33">Galerie Instagram</h4>
+                    <div class="gallery-footer">
+                        <a href="#"><img src="photo-gallery-thumb-01.jpg" alt="Instagram"></a>
+                        <a href="#"><img src="photo-gallery-thumb-02.jpg" alt="Instagram"></a>
+                        <a href="#"><img src="photo-gallery-thumb-03.jpg" alt="Instagram"></a>
+                        <a href="#"><img src="photo-gallery-thumb-05.jpg" alt="Instagram"></a>
+                        <a href="#"><img src="photo-gallery-thumb-06.jpg" alt="Instagram"></a>
+                        <a href="#"><img src="photo-gallery-thumb-07.jpg" alt="Instagram"></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="end-footer bg2">
+            <div class="container">
+                <div class="flex-sb-m flex-w p-t-22 p-b-22">
+
+                    <div class="txt17 p-r-20 p-t-5 p-b-5">
+                        Copyright &copy; 2024 Restaurant & Hôtel Roma. Tous droits réservés.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <div class="btn-back-to-top bg0-hov" id="back-to-top">
+        <span class="symbol-btn-back-to-top">
+            <i class="fa fa-angle-double-up" aria-hidden="true"></i>
+        </span>
+    </div>
+
+    <!-- MODAL VIDEO -->
+    <div class="modal-video" id="video-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-video">×</span>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/5k1hSu2gdKE" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT COMPLET -->
+    <script>
+        // Menu mobile
+        document.querySelector('.btn-show-sidebar').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.add('active');
+        });
+
+        document.querySelector('.btn-hide-sidebar').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.remove('active');
+        });
+
+        // Slider simple
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.item-slick1, .item-slick2, .item-slick3');
+
+        function showSlide(index) {
+            slides.forEach(slide => {
+                slide.style.display = 'none';
+            });
+            if (slides[index]) {
+                slides[index].style.display = 'block';
+            }
+        }
+
+        // Auto-play slider
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        showSlide(0);
+
+        // Video modal
+        document.getElementById('play-video').addEventListener('click', function() {
+            document.getElementById('video-modal').classList.add('active');
+        });
+
+        document.getElementById('close-video').addEventListener('click', function() {
+            document.getElementById('video-modal').classList.remove('active');
+        });
+
+        // Back to top
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Form submission
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Merci ! Votre réservation a été envoyée avec succès.');
+                this.reset();
+            });
+        });
+
+        // Set minimum date for reservation
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[type="date"]').min = today;
+    </script>
+</body>
+</html>
